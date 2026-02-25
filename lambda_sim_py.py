@@ -19,14 +19,15 @@ import os
 # ==============================
 
 SEED = 1
-N = 2000
+N = 1000
 MAX_STEPS = 2_000_000
 PROGRESS_EVERY = 100
 
 STEALTH_TH = 145
 HIJACK_TH = 55
 
-RESULT_FILE = "lambda_results.csv"
+
+RESULT_FILE = "/content/drive/MyDrive/lambda_results.csv"
 
 # ==============================
 
@@ -249,3 +250,18 @@ print("All MOIs finished.")
 
 import time
 print("ping", time.time())
+
+from google.colab import drive
+drive.mount('/content/drive')
+
+path = "/content/drive/MyDrive/lambda_results.csv"
+with open(path, "w", encoding="utf-8") as f:
+    f.write("MOI,stealth,hijack,none\n")
+    f.write("1,0.1905,0.8095,0\n")
+    f.write("2,0.2325,0.7675,0\n")
+    f.write("3,0.2705,0.7295,0\n")
+
+print("created:", path)
+
+from google.colab import drive
+drive.mount('/content/drive')
